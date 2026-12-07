@@ -30,3 +30,7 @@ make integration
 | `AEROSPIKE_NAMESPACE` | `test` | Aerospike namespace |
 | `QUOTE_CACHE_TTL` | `5m` | Cached quote TTL |
 
+
+## Notes
+
+Integration tests expect local Redis and Aerospike containers from `docker-compose.yml`.
