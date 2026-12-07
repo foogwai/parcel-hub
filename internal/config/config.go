@@ -23,7 +23,7 @@ type Config struct {
 func FromEnv() Config {
 	return Config{
 		HTTPAddr:          envString("HTTP_ADDR", ":8080"),
-		HTTPReadTimeout:   envDuration("HTTP_READ_TIMEOUT", 12*time.Second),
+		HTTPReadTimeout:   envDuration("HTTP_READ_TIMEOUT", 15*time.Second),
 		RedisAddr:         envString("REDIS_ADDR", "127.0.0.1:6379"),
 		RedisDB:           envInt("REDIS_DB", 0),
 		RedisPoolIdleTime: envDuration("REDIS_POOL_IDLE", 90*time.Second),
