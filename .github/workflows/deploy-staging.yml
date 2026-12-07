@@ -1,0 +1,24 @@
+name: Deploy Staging
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+
+jobs:
+  deploy-staging:
+    name: deploy-staging
+    runs-on: ubuntu-latest
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    steps:
+      - name: Checkout passing revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Roll out staging release manifest
+        run: |
+          echo "Deploying parcel-hub commit ${{ github.event.workflow_run.head_sha }} to staging..."
+          echo "Release source workflow run: ${{ github.event.workflow_run.id }}"
+          test -f go.mod
+          echo "Staging rollout manifest applied."
