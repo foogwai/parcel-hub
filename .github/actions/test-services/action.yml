@@ -1,0 +1,17 @@
+name: Start test services
+descrtipion: Start Docker Compose backing servies for unit or integration suit
+inputs:
+  services:
+    description: Which service profile to start
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Start Compose services
+      shell: bash
+      run: |
+        if [ "${{ inputs.services }}" = "redis" ]; then
+          docker compose up -d --wait redis
+        else
+          docker compose up -d
+        fi
