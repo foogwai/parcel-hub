@@ -14,3 +14,6 @@ unit:
 
 integration:
 	go test -v -count=1 -tags=integration -parallel 1 ./test/integration/...
+
+clean:
+	go clean -testcache
