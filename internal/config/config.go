@@ -26,7 +26,7 @@ func FromEnv() Config {
 		HTTPReadTimeout:   envDuration("HTTP_READ_TIMEOUT", 15*time.Second),
 		RedisAddr:         envString("REDIS_ADDR", "127.0.0.1:6379"),
 		RedisDB:           envInt("REDIS_DB", 0),
-		RedisPoolIdleTime: envDuration("REDIS_POOL_IDLE", 90*time.Second),
+		RedisPoolIdleTime: envDuration("REDIS_POOL_IDLE", 120*time.Second),
 		AerospikeHost:     envString("AEROSPIKE_HOST", "127.0.0.1"),
 		AerospikePort:     envInt("AEROSPIKE_PORT", 3000),
 		AerospikeNS:       envString("AEROSPIKE_NAMESPACE", "test"),
