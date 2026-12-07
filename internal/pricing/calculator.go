@@ -9,7 +9,7 @@ import (
 
 var (
 	ErrInvalidDimensions = errors.New("parcel dimensions must be positive")
-	ErrWeightLimit       = errors.New("parcel exceeds 70kg carrier limit")
+	ErrWeightLimit       = errors.New("parcel exceeds 70kg maximum parcel weight")
 	ErrUnknownService    = errors.New("unsupported service tier")
 )
 
