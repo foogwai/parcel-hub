@@ -50,6 +50,7 @@ func (s *Server) handleHealth(w http.ResponseWriter, r *http.Request) {
 	}
 	writeJSON(w, status, map[string]any{
 		"service":  "parcel-hub",
+		"region":   "us-multi",
 		"version":  config.ServiceVersion,
 		"redis_ok": redisOK,
 	})
