@@ -13,5 +13,15 @@ runs:
         if [ "${{ inputs.services }}" = "redis" ]; then
           docker compose up -d --wait redis
         else
-          docker compose up -d --wait
+          docker compose up -d --wait redis aerospike
+          docker compose up -d aerospike-seed
+          for i in $(seq 1 30); do
+            if docker compose exec -T aerospike asinfo -v "sets/test" | grep -q "set=seed_ready:objects=1"; then
+              echo "Seed ready ($((i*3)s)"
+              exit 0
+            fi
+            sleep 3
+          done
+          docker compose logs aerospike-seed
+          exit 1
         fi
