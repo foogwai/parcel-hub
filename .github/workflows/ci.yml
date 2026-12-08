@@ -33,14 +33,15 @@ jobs:
 
       - name: Compile binaries
         run: go build ./...
-            
+
       - name: Start Redis for unit tests
         uses: ./.github/actions/test-services
         with:
           services: redis
-      
+
       - name: Run unit tests
         run: go test -v -count=1 ./internal/...
+
   integration:
     name: integration
     runs-on: ubuntu-latest
@@ -66,14 +67,15 @@ jobs:
 
       - name: Compile binaries
         run: go build ./...
-            
-      - name: Start Redis for unit tests
+
+      - name: Start all services for integration tests
         uses: ./.github/actions/test-services
         with:
           services: all
 
       - name: Run integration tests
         run: go test -v -count=1 -tags=integration -parallel 1 ./test/integration/...
+
   test:
     name: test
     runs-on: ubuntu-latest
@@ -83,8 +85,8 @@ jobs:
       - name: Check upstream suite results
         run: |
           echo "unit result: ${{ needs.unit.result }}"
-          echo "intergation result: ${{ needs.integration. result }}"
-          if [ "${{ needs.unit.result }} != "success" ] || [ "${{ needs.integration.result }}" != "success" ]; then
-            echo "required test gate failed: both unit and integration must succcess"
+          echo "integration result: ${{ needs.integration.result }}"
+          if [ "${{ needs.unit.result }}" != "success" ] || [ "${{ needs.integration.result }}" != "success" ]; then
+            echo "Required test gate failed: both unit and integration must succeed."
             exit 1
           fi
