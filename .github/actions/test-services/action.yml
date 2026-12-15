@@ -1,0 +1,16 @@
+name: Start test services
+description: Start Compose services
+inputs:
+  services:
+    description: Profile
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        if [ "${{ inputs.services }}" = "redis" ]; then
+          docker compose up -d --wait redis
+        else
+          docker compose up -d --wait
+        fi
